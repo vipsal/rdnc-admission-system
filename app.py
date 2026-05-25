@@ -181,7 +181,7 @@ def read_uploaded_file(uploaded_file):
 
     if uploaded_file.name.endswith(".xls"):
 
-        tables = pd.read_html(uploaded_file)
+        tables = pd.read_html(uploaded_file, flavor="lxml")
 
         return tables[0]
 

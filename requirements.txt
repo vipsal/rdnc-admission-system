@@ -1,5 +1,8 @@
-Flask
+streamlit
 pandas
 openpyxl
 xlrd
 reportlab
+lxml
+html5lib
+beautifulsoup4
