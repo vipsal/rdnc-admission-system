@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Coordinator Panel</title>
+</head>
+<body>
+    <h2>Course Coordinator Panel</h2>
+
+    <h3>Current Admin Permissions</h3>
+
+    <p>Master Upload:
+        <b>{{ "Enabled" if settings.master_upload_enabled else "Disabled" }}</b>
+    </p>
+
+    <p>Master List Printing:
+        <b>{{ "Enabled" if settings.master_print_enabled else "Disabled" }}</b>
+    </p>
+
+    <p>Merit List Preparation:
+        <b>{{ "Enabled" if settings.merit_enabled else "Disabled" }}</b>
+    </p>
+
+    <p>Merit List No.: <b>{{ settings.merit_list_no }}</b></p>
+    <p>Merit Date: <b>{{ settings.merit_date }}</b></p>
+
+    <hr>
+
+    {% if settings.master_upload_enabled %}
+        <h3>Master Upload Section</h3>
+        <p>Upload functionality will be added here next.</p>
+    {% else %}
+        <p style="color:red;">Master upload is disabled by Admin.</p>
+    {% endif %}
+
+    {% if settings.master_print_enabled %}
+        <h3>Master List Printing Section</h3>
+        <p>Master list generation will be added here next.</p>
+    {% else %}
+        <p style="color:red;">Master list printing is disabled by Admin.</p>
+    {% endif %}
+
+    {% if settings.merit_enabled %}
+        <h3>Merit List Preparation Section</h3>
+        <p>Merit list preparation will be added here next.</p>
+    {% else %}
+        <p style="color:red;">Merit preparation is disabled by Admin.</p>
+    {% endif %}
+
+    <br>
+    <a href="/logout">Logout</a>
+</body>
+</html>

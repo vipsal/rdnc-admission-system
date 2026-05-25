@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Panel</title>
+</head>
+<body>
+    <h2>Admin Panel</h2>
+
+    <form method="post">
+        <label>
+            <input type="checkbox" name="master_upload_enabled"
+            {% if settings.master_upload_enabled %}checked{% endif %}>
+            Enable Master Records Uploading
+        </label><br><br>
+
+        <label>
+            <input type="checkbox" name="master_print_enabled"
+            {% if settings.master_print_enabled %}checked{% endif %}>
+            Enable Printing of Master Lists
+        </label><br><br>
+
+        <label>
+            <input type="checkbox" name="merit_enabled"
+            {% if settings.merit_enabled %}checked{% endif %}>
+            Enable Merit List Preparation
+        </label><br><br>
+
+        <label>Merit List Number</label><br>
+        <input type="number" name="merit_list_no" value="{{ settings.merit_list_no }}"><br><br>
+
+        <label>Merit List Date</label><br>
+        <input type="date" name="merit_date" value="{{ settings.merit_date }}"><br><br>
+
+        <label>Instructions</label><br>
+        <textarea name="instructions" rows="8" cols="80">{{ settings.instructions }}</textarea><br><br>
+
+        <label>Signatory 1</label><br>
+        <input type="text" name="signatory_1" value="{{ settings.signatory_1 }}"><br><br>
+
+        <label>Signatory 2</label><br>
+        <input type="text" name="signatory_2" value="{{ settings.signatory_2 }}"><br><br>
+
+        <label>Signatory 3</label><br>
+        <input type="text" name="signatory_3" value="{{ settings.signatory_3 }}"><br><br>
+
+        <button type="submit">Save Settings</button>
+    </form>
+
+    <br>
+    <a href="/logout">Logout</a>
+</body>
+</html>
